@@ -1,46 +1,32 @@
 # Yelzhas Saken
 
-AI engineer in Almaty, Kazakhstan. I build tools around LLMs and coding agents and use them in daily work.
+Full-stack and AI developer in Almaty, Kazakhstan (UTC+5). I build AI agents and the systems around them: billing and
+CRM integrations, websites, servers.
 
-The repositories are cleaned exports of my working copies, so their history starts on 2026-11-20.
+## What I have worked on
 
-## Repositories
+- **Internet provider.** Two WhatsApp bots on Claude answer subscribers: 2,870 replies in 10 weeks, 81% without handoff
+  to a human. Requests from the website and WhatsApp go straight into the billing system.
+- **AI receptionist in WhatsApp, a product from zero to production.** Fastify, PostgreSQL, WhatsApp Cloud API, CRM,
+  about 800 automated tests.
+- **Restaurant platform with QR-code ordering.** I sped up the API from 120 to 1,061 requests per second at 200 users.
 
-| repository | what it is | status | how to check |
-|---|---|---|---|
-| [video-studio](https://github.com/Eljonio/video-studio) | Video generation pipeline on top of the Higgsfield CLI: scene as data → compiled prompt → N variants → frames and quality flags → pick | in use for my own reels and promo clips | `npm test` (12 tests); demo project compiles a prompt without spending credits |
-| [vault-app](https://github.com/Eljonio/vault-app) | Long-term memory for coding agents: Markdown notes, facts with a source and history, recall added to every prompt, credential redaction | in daily use | `npm test` (41 tests, no network) |
-| [claude-panel](https://github.com/Eljonio/claude-panel) | Overview of several parallel Claude Code sessions plus a sandboxed auditor session that reviews them | in daily use (Linux, X11) | `python3 -m unittest discover -s tests` (34 tests, 5 need GTK) |
-| [claude-code-kit](https://github.com/Eljonio/claude-code-kit) | Working rules for Claude Code (63 rules, each with the incident behind it) and the memory system as an installable kit: hooks, memory layout, templates | the rules and the memory are in daily use on Linux; tests and the installer pass in CI on Linux, Windows and macOS | `npm test` in `vault-app/` (46 tests); `./install.sh` with a temporary `HOME` |
-| [voice-lab](https://github.com/Eljonio/voice-lab) | Kazakh / Russian TTS: data cleaning, two-ASR transcription, LoRA fine-tuning of VoxCPM2, independent evaluation, streaming server | research prototype, not in production | CPU-only tests in `serve/`; method and numbers in `docs/METHOD.md` |
-| [logic-map](https://github.com/Eljonio/logic-map) | Map of an Express backend (routes, middleware, tables, impact of a change) with an MCP server of 18 tools for Claude Code; React + Spring Boot | earlier project (spring 2026), not in use now | `./mvnw test` (1 generated test); MCP `tools/list` returns 18 tools; demo app in `examples/` |
-| [secbox](https://github.com/Eljonio/secbox) | Secrets safe for working next to an agent: the agent uses a password or token without seeing it (age + GnuPG, timed unlock in RAM) | working tool with an end-to-end test; not in daily use yet | `python3 -m unittest discover -s tests` (1 end-to-end test on a throwaway safe) |
-| [mebel-cnc](https://github.com/Eljonio/mebel-cnc) | Parametric cabinet furniture for CNC: model → drilling → sheet nesting → DXF | prototype, never cut on a real machine | `python -m pytest -q` (53 tests) |
+Client code is private. That is also where my TypeScript, React and Next.js work is. I can walk through it on a call.
 
-Each README has a "Where to look first" table and a "Limitations" section. Each repository runs its tests on
-GitHub Actions on every push; the badge at the top of its README shows the current result.
+## Open repositories
 
-## Where each topic shows up in code
+| repository | what it is | how it is checked |
+|---|---|---|
+| [claude-workbench](https://github.com/Eljonio/claude-workbench) | Memory, working rules and a session panel for Claude Code. I use it every day. Node.js, Python. | 151 tests on Linux, Windows and macOS |
+| [voice-lab](https://github.com/Eljonio/voice-lab) | Teaching an open voice model to speak Kazakh. The error rate went from 35% down to 1-4%, and first audio comes after 0.2 seconds. Python, PyTorch. | method and numbers in [docs/METHOD.md](https://github.com/Eljonio/voice-lab/blob/main/docs/METHOD.md) |
+| [logic-map](https://github.com/Eljonio/logic-map) | MCP server that shows Claude Code which endpoints of a backend use a table. Node.js, React, Spring Boot. | `npm run demo` goes through a demo shop |
+| [video-studio](https://github.com/Eljonio/video-studio) | A shot plan becomes a prompt and several video variants, each with frames and quality checks. Node.js, Fastify. | 12 tests, demo project without spending credits |
+| [mebel-cnc](https://github.com/Eljonio/mebel-cnc) | Cabinet furniture for CNC machines from a short YAML file: parts, drilling, sheet layout, DXF, 3D view. Python. | 53 tests |
+| [secbox](https://github.com/Eljonio/secbox) | A secrets safe for work next to an AI agent: the agent uses a password without seeing it. Python. | end-to-end test on a throwaway safe |
 
-| topic | where |
-|---|---|
-| Coordination between parallel agent sessions through hooks | claude-panel: `claude_panel/hookprompt.py`, `claude_panel/collector.py` |
-| Working rules for an agent written from real failures (rule / why / how to apply) | claude-code-kit: `rules/` |
-| Sandboxing an agent: tool list, `PreToolUse` guard, read-only command whitelist | claude-panel: `claude_panel/guard.py`, `claude_panel/auditor.py` |
-| Retrieval into the context window under a size budget (lexical, no embeddings, 1 KB per prompt) | vault-app: `lib/recall.js` |
-| Keeping an agent from repeating stale statuses | vault-app: `lib/facts.js`, `lib/verify.js` |
-| An MCP server: tool definitions with schemas over stdio | logic-map: `mcp-server/src/index.js` |
-| Keeping credentials out of the context | secbox: `bin/sec` (`cmd_env`, `ask_pass`); vault-app: `lib/redact.js`; claude-panel: `scrub` in `claude_panel/journal.py` |
-| A prompt as a compiled, linted artefact instead of hand-written text | video-studio: `src/domain/prompt-compiler.js`, `src/domain/prompt-prose.js` |
-| Wrapping a generation CLI: cost estimate, bounded parallelism, recovery after a restart | video-studio: `src/services/runner.js`, `src/adapters/higgsfield-cli.js` |
-| Fine-tuning and evaluation that does not depend on the labelling model | voice-lab: `docs/METHOD.md`, `scripts/gigaam_eval.py` |
-| Outputs that are read back and verified before anything is written | mebel-cnc: `mebel/checks.py`, `mebel/dxf_out.py` |
+Also here: [vault-app](https://github.com/Eljonio/vault-app) is the memory from claude-workbench as a separate tool,
+[claude-panel](https://github.com/Eljonio/claude-panel) and [claude-code-kit](https://github.com/Eljonio/claude-code-kit)
+are earlier versions of its parts.
 
-## Not in these repositories
-
-- Client and employer work is kept in three private repositories: a production LLM receptionist in WhatsApp and
-  Instagram (Node.js, PostgreSQL, WhatsApp Cloud API), a site with a subscriber bot and a request inbox for an
-  internet provider, and an outreach automation system. They are confidential; access for review is given on request.
-- Training data, model weights and generated media.
-
-UI text and most code comments are in Russian; the READMEs are in English.
+These are cleaned copies of my private working folders, so their history starts in November 2026. Interface texts and
+most code comments are in Russian.
